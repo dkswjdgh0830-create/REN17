@@ -3,9 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ren</title>
+<!-- [임시] 질문 화면의 글꼴이에요(Instrument Serif). 인터넷이 없으면 기본 세리프로 보여요. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="space.css">
 <link rel="stylesheet" href="props.css">
 <link rel="stylesheet" href="route2.css">
+<link rel="stylesheet" href="ask.css">
 <body style="margin:0;background:#070708">
 <script src="data/images.js"></script>
 <script src="data/near.js"></script>
@@ -13,27 +18,36 @@
 <script src="props.js"></script>
 <script src="route2.flow.js"></script>
 <script src="route2.js"></script>
+<script src="ask.js"></script>
 <script src="route-switch.js"></script>
 <script>
-  // [임시] 아직 없는 구간의 자리예요. 조용한 빈 화면이에요.
-  const blank = name => () => {
-    const d = document.createElement('div');
-    d.className = 'ren-space';
-    d.dataset.next = name;
-    document.body.append(d);
-  };
-  if (currentRoute() === 2) {
-    // 2차 경로: 원테이크 행위 영상
-    startRoute2(document.body);
-  } else {
-    // 1차 경로: 소품 파노라마 → 몽타주 → 공간 탐색
-    startProps(document.body, {
-      flower: blank('기도하는 장면 영상'),
-      belongings: blank('두 번째 질문 화면'),
-      fabric: () => startSpace(document.body), // 옷감 → 공간 탐색 구간의 콜라주
-    });
-  }
-  routeSwitch(); // [임시] 하단 경로 선택
+  // 구간과 구간을 잇는 곳이에요.
+  const body = document.body;
+  const END_HOLD = 10000; // 공간 탐색의 마지막 공간을 보여주는 시간이에요. 그 뒤에 넘어가요.
+  const END_FADE = 1600; // [임시] 그 뒤 어두워지는 시간이에요
+
+  // 질문 화면(렌의 이미지): Who are you? → 소품 / Where do you exist? → 공간(배경)
+  const ask = () => startAsk(body, { who: props, where: space });
+
+  // 소품: 파노라마 → 물건의 빠른 몽타주 → 어느 갈래든 끝나면 질문 화면으로
+  const props = () => startProps(body, { flower: ask, belongings: ask, fabric: ask });
+
+  // 공간 탐색: 마지막 공간에 잠시 머문 뒤 질문 화면으로
+  const space = () => startSpace(body, {
+    onEnd: () => setTimeout(() => {
+      const el = document.querySelector('.ren-space');
+      el.style.transition = `opacity ${END_FADE}ms ease`;
+      el.style.opacity = 0;
+      setTimeout(() => { el.remove(); ask(); }, END_FADE);
+    }, END_HOLD),
+  });
+
+  // 영상: 원테이크 → 핸드/오버헤드/사이드 → 이어지는 영상 → 질문 화면
+  const act = () => startRoute2(body, { onExit: ask });
+
+  // 시작하는 곳이에요. 기본은 영상(원테이크)이에요. 주소 뒤에 #1, #3을 붙이면 소품, 질문 화면부터 볼 수 있어요.
+  (({ 1: props, 2: act, 3: ask })[currentRoute()] || act)();
+  routeSwitch(); // [임시] 하단 '처음으로'
 </script>
 </body>
 </html>

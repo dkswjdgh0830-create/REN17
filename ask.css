@@ -1,0 +1,34 @@
+/* 질문 화면이에요. 무대와 커서 점은 space.css의 것을 같이 써요. */
+.ren-ask { container-type: size; } /* 글자 크기를 무대 너비에 맞추려고 써요(cqw) */
+.ren-ask:focus { outline: 0; }
+.ren-ask-img { position: absolute; inset: 0; background: center / cover no-repeat; transition: filter 5s ease; }
+
+/* 관객의 질문 두 개: 인물 양옆, 어두운 땅 위에 떠요. 자리와 글꼴은 [임시]예요. */
+.ren-q {
+  position: absolute; top: 78%; transform: translateY(-50%);
+  padding: .7em .5em; border: 0; background: none; cursor: none; white-space: nowrap;
+  font: italic 400 2.3cqw/1 'Instrument Serif', 'Bodoni Moda', Georgia, serif; letter-spacing: .03em;
+  color: #efeae0; opacity: 0; visibility: hidden;
+  transition: opacity 2.4s ease, letter-spacing 1s ease, visibility 0s 2.4s;
+}
+.ren-q.left { right: 71%; }
+.ren-q.right { left: 71%; }
+.asked .ren-q { opacity: .72; visibility: visible; transition-delay: 0s; }
+.asked .ren-q.right { transition-delay: .7s, 0s, 0s; }
+.asked .ren-q:hover, .asked .ren-q:focus-visible { opacity: 1; letter-spacing: .08em; outline: 0; transition-duration: .6s, 1s, 0s; transition-delay: 0s; }
+
+/* 렌의 질문: 클릭이 없으면 이미지가 어두워지고 가운데에 떠요. */
+.ended .ren-ask-img { filter: brightness(.28); }
+.ren-line {
+  position: absolute; inset: 0; margin: 0; pointer-events: none;
+  font: italic 400 2.3cqw/1.5 'Instrument Serif', 'Bodoni Moda', Georgia, serif; letter-spacing: .03em;
+  color: #efeae0;
+}
+/* 토막은 모두 가운데 같은 자리에 겹쳐 있고, 한 번에 하나만 보여요. */
+.ren-line span {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap;
+  opacity: 0; transition: opacity .8s ease; /* [임시] 바뀌는 빠르기예요 */
+}
+.ren-line span.on { opacity: .9; transition-delay: .8s; } /* 앞 토막이 사라진 뒤에 떠요 */
+
+@media (prefers-reduced-motion: reduce) { .ren-q, .ren-line span, .ren-ask-img { transition-duration: .01s; transition-delay: 0s; } }

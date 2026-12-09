@@ -1,0 +1,35 @@
+/* 공간 탐색 구간이에요. */
+.ren-space {
+  position: fixed; inset: 0; background: #070708; overflow: hidden; cursor: none; touch-action: none;
+  display: flex; align-items: center; justify-content: center;
+  animation: ren-in 1.6s ease; /* [임시] 구간이 열릴 때 어둠에서 떠올라요 */
+}
+@keyframes ren-in { from { opacity: 0; } }
+
+/* 화면 전체가 21:9를 유지해요. 남는 자리는 검정이에요. */
+.ren-stage {
+  position: relative; overflow: hidden; flex: none;
+  width: min(100vw, 100vh * 21 / 9); aspect-ratio: 21 / 9;
+  background: #070708 center / cover no-repeat;
+}
+
+/* 창의 left/top/width/height는 모두 무대(21:9)에 대한 %예요. width와 height가 같은 %면 창도 21:9예요. */
+.ren-win {
+  position: absolute; padding: 0; border: 0; overflow: hidden; cursor: none; opacity: 0;
+  transition: opacity 1.8s ease, filter 2s ease,
+    left var(--fill) cubic-bezier(.6, 0, .2, 1), top var(--fill) cubic-bezier(.6, 0, .2, 1),
+    width var(--fill) cubic-bezier(.6, 0, .2, 1), height var(--fill) cubic-bezier(.6, 0, .2, 1);
+}
+.ren-win.on { opacity: 1; }
+.ren-win img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.ren-win.full { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; }
+.ren-win.dim { filter: brightness(.5); } /* [임시] 작은 창이 뜰 때 배경이 어두워져요 */
+.ren-win:focus-visible { outline: 1px solid #e8e4da; }
+
+/* [임시] 기본 커서 대신 쓰는 작은 점이에요 */
+.ren-dot {
+  position: fixed; left: 0; top: 0; width: 6px; height: 6px; margin: -3px; border-radius: 50%;
+  background: #e8e4da; mix-blend-mode: difference; pointer-events: none; z-index: 9;
+}
+
+@media (prefers-reduced-motion: reduce) { .ren-win { transition-duration: .01s; } }
