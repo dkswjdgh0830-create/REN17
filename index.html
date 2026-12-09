@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ren</title>
+<link rel="stylesheet" href="space.css">
+<link rel="stylesheet" href="props.css">
+<link rel="stylesheet" href="route2.css">
+<body style="margin:0;background:#070708">
+<script src="data/images.js"></script>
+<script src="data/near.js"></script>
+<script src="space.js"></script>
+<script src="props.js"></script>
+<script src="route2.flow.js"></script>
+<script src="route2.js"></script>
+<script src="route-switch.js"></script>
+<script>
+  // [임시] 아직 없는 구간의 자리예요. 조용한 빈 화면이에요.
+  const blank = name => () => {
+    const d = document.createElement('div');
+    d.className = 'ren-space';
+    d.dataset.next = name;
+    document.body.append(d);
+  };
+  if (currentRoute() === 2) {
+    // 2차 경로: 원테이크 행위 영상
+    startRoute2(document.body);
+  } else {
+    // 1차 경로: 소품 파노라마 → 몽타주 → 공간 탐색
+    startProps(document.body, {
+      flower: blank('기도하는 장면 영상'),
+      belongings: blank('두 번째 질문 화면'),
+      fabric: () => startSpace(document.body), // 옷감 → 공간 탐색 구간의 콜라주
+    });
+  }
+  routeSwitch(); // [임시] 하단 경로 선택
+</script>
+</body>
+</html>
